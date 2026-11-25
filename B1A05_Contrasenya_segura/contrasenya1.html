@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contrasenya1.html</title>
+</head>
+<body>
+    <script>
+        const vocals = ["a", "e", "i", "o", "u"];
+        const consonants = ['b', 'c', 'ç', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'm', 'n', 'p', 'q', 'r', 's', 't', 'v', 'w', 'x', 'z'];
+        
+        let contrasenya = prompt("Introdueix la contrasenya:");
+        let contrasenyaNeta = contrasenya.trim().split(""); 
+        let contrasenyaAmbEspais = contrasenya.split(""); 
+        let contrasenyaSegura = true;
+
+        console.log("Contrasenya: " + contrasenyaNeta);
+        
+
+        // Conté vocals
+        let lletra = 0;
+        let lletraTrobada = false;
+
+        while (lletra < vocals.length && !lletraTrobada){
+            if (contrasenyaNeta.indexOf(vocals[lletra]) != -1){
+                lletraTrobada = true;
+            }
+            else if (contrasenyaNeta.indexOf(vocals[lletra].toUpperCase()) != -1){
+                lletraTrobada = true;
+            }
+            else {
+                lletra++;
+            }
+        }
+        
+        if (!lletraTrobada){
+            console.log("Conté almenys una vocal: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("Conté almenys una vocal: \n> Es compleix.");
+        }
+        
+
+        // Sense vocals o consonants consecutives 3 cops
+        lletra = 0;
+        let acumuladorVocals = 0;
+        let acumuladorConsonants = 0;
+
+        while (lletra < contrasenyaNeta.length && acumuladorVocals < 3 && acumuladorConsonants < 3){
+            if (vocals.indexOf(contrasenyaNeta[lletra].toLocaleLowerCase()) != -1){
+
+                acumuladorVocals++;
+                acumuladorConsonants = 0;
+            }
+            
+            else if (consonants.indexOf(contrasenyaNeta[lletra].toLocaleLowerCase()) != -1){
+
+                acumuladorConsonants++;
+                acumuladorVocals = 0;
+            }
+
+            lletra++;
+        }
+
+        if (acumuladorVocals == 3 || acumuladorConsonants == 3){
+            console.log("No ha de tenir tres vocals consecutives o tres consonants consecutives: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("No ha de tenir tres vocals consecutives o tres consonants consecutives: \n> Es compleix.");
+        }
+
+
+        // Sense ocurrències repetides
+        lletra = 0;
+        let lletraGuardada = "";
+        let repeticioTrobada = false;
+
+        while (lletra < contrasenyaNeta.length && !repeticioTrobada){
+            if (contrasenyaNeta[lletra].toLocaleLowerCase() != "e" && contrasenyaNeta[lletra].toLocaleLowerCase() != "o"){
+                if (lletraGuardada == contrasenyaNeta[lletra].toLocaleLowerCase()){
+                    repeticioTrobada = true;
+                }
+                else {
+                    lletraGuardada = contrasenyaNeta[lletra].toLocaleLowerCase();
+                    lletra++;
+                }
+            }
+            else {
+                lletraGuardada = contrasenyaNeta[lletra].toLocaleLowerCase();
+                lletra++;
+            }
+        }
+
+        if (repeticioTrobada){
+            console.log("No ha de tenir dues ocurrències consecutives de la mateixa lletra, excepte per ‘ee’ o ‘oo’.: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("No ha de tenir dues ocurrències consecutives de la mateixa lletra, excepte per ‘ee’ o ‘oo’.: \n> Es compleix.");
+        }
+
+
+        // Longitud mínima i màxima
+        if (contrasenyaNeta.length < 6 || contrasenyaNeta.length > 10){
+            console.log("Longitud mínima de 6 caràcters i màxima de 10: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("Longitud mínima de 6 caràcters i màxima de 10: \n> Es compleix.");
+        }
+
+        // Conté espais
+        if (contrasenyaAmbEspais.indexOf(" ") != -1){
+            console.log("Els espais en blanc no estan permesos: \n> No es compleix");
+            contrasenyaAmbEspais = false;
+        }
+        else {
+            console.log("Els espais en blanc no estan permesos: \n> Es compleix");
+        }
+
+        // Alerta
+        if (contrasenyaSegura){
+            alert("La teva contrasenya és segura.");
+        }
+        else {
+            alert("La teva contrasenya NO és segura.");
+        }
+    </script>
+</body>
+</html>

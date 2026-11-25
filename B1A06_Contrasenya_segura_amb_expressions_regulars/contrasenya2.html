@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>contrasenya2.html</title>
+</head>
+<body>
+    <script>
+        
+        let contrasenya = prompt("Introdueix la contrasenya:");
+        let contrasenyaSegura = true;
+
+        console.log("Contrasenya: " + contrasenya);
+        
+        // Conté vocals
+        const conteVocals = contrasenya.search(/[aeiouAEIOU]/);
+
+        if (conteVocals == -1){
+            console.log("Conté almenys una vocal: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("Conté almenys una vocal: \n> Es compleix.");
+        }
+
+
+        // Conté 3 vocals seguides
+        const conteVocalsSeguides = contrasenya.search(/[aeiouAEIOU]{3}/);
+
+        // Conté 3 consonants seguides
+        const conteConsonantsSeguides = contrasenya.search(/[bcdfghjklmnpqrstvwxyzçñBCDFGHJKLMNPQRSTVWXYZÇÑ]{3}/);
+
+        if (conteVocalsSeguides != -1 || conteConsonantsSeguides != -1){
+            console.log("No ha de tenir tres vocals consecutives o tres consonants consecutives: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("No ha de tenir tres vocals consecutives o tres consonants consecutives: \n> Es compleix.");
+        }
+
+
+        // Sense ocurrències repetides
+        const ocurrenciesRepetides = contrasenya.search(/([^eo])\1/);
+        if (ocurrenciesRepetides != -1){
+            console.log("No ha de tenir dues ocurrències consecutives de la mateixa lletra, excepte per ‘ee’ o ‘oo’.: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("No ha de tenir dues ocurrències consecutives de la mateixa lletra, excepte per ‘ee’ o ‘oo’.: \n> Es compleix.");
+        }
+
+
+        // Longitud mínima i màxima
+        const longitudContrasenya = contrasenya.match(/\S/g);
+        if (longitudContrasenya.length < 6 || longitudContrasenya.length > 10){
+            console.log("Longitud mínima de 6 caràcters i màxima de 10: \n> No es compleix.");
+            contrasenyaSegura = false;
+        }
+        else {
+            console.log("Longitud mínima de 6 caràcters i màxima de 10: \n> Es compleix.");
+        }
+
+
+        // Conté espais
+        let conteEspais = contrasenya.search(/\s/);
+        
+        if (conteEspais != -1){
+            console.log("Els espais en blanc no estan permesos: \n> No es compleix");
+            contrasenyaAmbEspais = false;
+        }
+        else {
+            console.log("Els espais en blanc no estan permesos: \n> Es compleix");
+        }
+        
+    </script>
+</body>
+</html>
