@@ -25,7 +25,7 @@
 
         main {
             /* background-color: cornflowerblue; */
-            width: 70%;
+            width: 50%;
             display: inline-block;
             gap: 1rem;
         }
@@ -54,15 +54,15 @@
 
         .boto {
             display: flex;
-            padding: 10px 40px;
+            padding: 5px 00px;
             background: transparent;
             color: #000000;
             text-decoration: none;
-            border: 1px solid black;
-            border-radius: 20px;
+            /* border-bottom: 1px solid black; */
+            /* border-radius: 20px; */
             font-size: 16px;
             cursor: pointer;
-            justify-content: center;
+            justify-content: left;
             align-items: center;
         }
 
@@ -80,8 +80,9 @@
         }
 
         .contenidor-botons {
-            display: flex;
-            flex-wrap: wrap;
+            display: grid;
+            /* flex-wrap: wrap; */
+            grid-template-rows: auto;
             gap: 10px;
             padding: 10px;
         }
@@ -119,8 +120,11 @@
             <div class="contenidor-botons">
                 <a href="B1A02_Estructures_de_control/crono.html" class="boto">crono.html</a>
                 <a href="B1A02_Estructures_de_control/crono.js" class="boto">crono.js</a>
+                <hr>
                 <a href="B1A02_Estructures_de_control/navegacio.html" class="boto">navegacio.html</a>
+                <hr>
                 <a href="B1A02_Estructures_de_control/promo.html" class="boto">promo.html</a>
+                <hr>
                 <a href="B1A02_Estructures_de_control/telemetria.html" class="boto">telemetria.html</a>
                 <a href="B1A02_Estructures_de_control/telemetria.js" class="boto">telemetria.js</a>
             </div>
@@ -158,6 +162,7 @@
             <div class="contenidor-botons">
                 <a href="B1A07_Dates/edat.html" class="boto">edat.html</a>
                 <a href="B1A07_Dates/edat.js" class="boto">edat.js</a>
+                <hr>
                 <a href="B1A07_Dates/auditoria.html" class="boto">auditoria.html</a>
                 <a href="B1A07_Dates/auditoria.js" class="boto">auditoria.js</a>
             </div>
@@ -168,12 +173,26 @@
                 <h2>B2A00_DOM</h2>
             </div>
             <div class="contenidor-botons">
-                <a href="B2A00_DOM/salutacio_dinamica.html" class="boto">salutacio_dinamica.html</a>
-                <a href="B2A00_DOM/salutacio_dinamica.js" class="boto">salutacio_dinamica.js</a>
-                <a href="B2A00_DOM/boto_click.html" class="boto">boto_click.html</a>
-                <a href="B2A00_DOM/boto_click.js" class="boto">boto_click.js</a>
-                <a href="B2A00_DOM/entrada.html" class="boto">entrada.html</a>
-                <a href="B2A00_DOM/entrada.js" class="boto">entrada.js</a>
+                <a href="B2A00_DOM/1_salutacio_dinamica.html" class="boto">1_salutacio_dinamica.html</a>
+                <a href="B2A00_DOM/1_salutacio_dinamica.js" class="boto">1_salutacio_dinamica.js</a>
+                <hr>
+                <a href="B2A00_DOM/2_boto_click.html" class="boto">2_boto_click.html</a>
+                <a href="B2A00_DOM/2_boto_click.js" class="boto">2_boto_click.js</a>
+                <hr>
+                <a href="B2A00_DOM/3_entrada.html" class="boto">3_entrada.html</a>
+                <a href="B2A00_DOM/3_entrada.js" class="boto">3_entrada.js</a>
+                <hr>
+                <a href="B2A00_DOM/4_crear_nodes.html" class="boto">4_crear_nodes.html</a>
+                <a href="B2A00_DOM/4_crear_nodes.js" class="boto">4_crear_nodes.js</a>
+                <hr>
+                <a href="B2A00_DOM/5_llista_elem.html" class="boto">5_llista_elem.html</a>
+                <a href="B2A00_DOM/5_llista_elem.js" class="boto">5_llista_elem.js</a>
+                <hr>
+                <a href="B2A00_DOM/6_date.html" class="boto">6_date.html</a>
+                <a href="B2A00_DOM/6_date.js" class="boto">6_date.js</a>
+                <hr>
+                <a href="B2A00_DOM/targetes.html" class="boto">targetes.html</a>
+                <a href="B2A00_DOM/targetes.js" class="boto">targetes.js</a>
             </div>
         </section>
     </main>
@@ -190,7 +209,7 @@
                 let img = document.createElement("img");
                 img.src = "./imgs/html.png";
                 img.style.height = "20px";
-                img.style.marginRight = "5px"
+                img.style.marginRight = "10px"
                 exercicis[i].prepend(img);
 
                 exercicis[i].addEventListener("mouseenter", function () {
