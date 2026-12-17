@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>index.html</title>
+    <link rel="stylesheet" href="estils.css">
+</head>
+
+<body>
+    <h3>Endevina el Color RGB</h3>
+
+    <label for="vermell" id="vermellEtiqueta">Vermell (0-255)</label>
+    <input type="range" name="vermell" id="vermell" min="0" max="255"><br>
+
+    <label for="verd" id="verdEtiqueta">Verd (0-255)</label>
+    <input type="range" name="verd" id="verd" min="0" max="255"><br>
+
+    <label for="blau" id="blauEtiqueta">Blau (0-255)</label>
+    <input type="range" name="blau" id="blau" min="0" max="255"><br>
+
+    <div id="contenidorColor"></div>
+
+    <p id="missatge"></p>
+    <button id="reiniciar">Generar nou color</button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

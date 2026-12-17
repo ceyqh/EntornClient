@@ -205,6 +205,17 @@
                 <a href="B2A01_TODO_List/script.js" class="boto">script.js</a>
             </div>
         </section>
+
+        <section>
+            <div class="titol-seccio">
+                <h2>B2A02_Vocacio_Artista</h2>
+            </div>
+            <div class="contenidor-botons">
+                <a href="B2A02_Vocacio_Artista/index.html" class="boto">index.html</a>
+                <a href="B2A02_Vocacio_Artista/script.js" class="boto">script.js</a>
+                <a href="B2A02_Vocacio_Artista/estils.css" class="boto">estils.css</a>
+            </div>
+        </section>
     </main>
 
     <script>
@@ -242,6 +253,24 @@
 
                 exercicis[i].addEventListener("mouseenter", function () {
                     this.style.backgroundColor = "#fffa63";
+                });
+
+                exercicis[i].addEventListener("mouseleave", function () {
+                    this.style.backgroundColor = "transparent";
+                });
+            }
+
+            if (nomExercici[nomExercici.length - 1] == "css") {
+                console.log(exercicis[i]);
+
+                let img = document.createElement("img");
+                img.src = "./imgs/css.png";
+                img.style.height = "20px";
+                img.style.marginRight = "10px"
+                exercicis[i].prepend(img);
+
+                exercicis[i].addEventListener("mouseenter", function () {
+                    this.style.backgroundColor = "#63b9ff";
                 });
 
                 exercicis[i].addEventListener("mouseleave", function () {
